@@ -180,7 +180,7 @@ preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
 compress_video() {
   local delete_flag=0
   local args=()
-  
+
   # Argument filtering
   for arg in "$@"; do
     if [ "$arg" = "-d" ]; then
@@ -194,7 +194,7 @@ compress_video() {
   set -- "${args[@]}"
 
   local input_file="$1"
-  
+
   # Ensure an input file was passed
   if [ -z "$input_file" ]; then
     echo "Usage: compress_video [-d] <input_file> [crf] [speed]"
@@ -208,10 +208,10 @@ compress_video() {
 
   # Run ffmpeg. Added -af "atempo" to match audio speed with video speed
   if ffmpeg -i "$input_file" \
-            -vf "setpts=PTS/$speed,drawtext=text='${}x':x=10:y=10:fontsize=24:fontcolor=white" \
+            -vf "setpts=PTS/$speed,drawtext=text='${speed}x':x=15:y=h-th-15:fontsize=24:fontcolor=white:box=1:boxcolor=black:boxborderw=8" \
             -af "atempo=$speed" \
             -vcodec libx264 -crf "$crf" "$output_file"; then
-            
+
     # ONLY delete original if ffmpeg succeeds
     if [ "$delete_flag" -eq 1 ]; then
       rm -- "$input_file"
