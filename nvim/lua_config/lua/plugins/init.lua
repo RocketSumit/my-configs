@@ -20,6 +20,30 @@ return {
     opts = {},
   },
 
+  -- Live preview in web browser for Markdown, HTML, AsciiDoc, SVG
+  {
+    "brianhuster/live-preview.nvim",
+    cmd = { "LivePreview" },
+    ft = { "markdown", "html", "asciidoc" },
+    dependencies = { "nvim-telescope/telescope.nvim" },
+    opts = {
+      port = 5500,
+      browser = "default",
+      dynamic_root = false,
+      sync_scroll = true,
+      picker = "telescope",
+    },
+    config = function(_, opts)
+      require("livepreview.config").set(opts)
+    end,
+    keys = {
+      { "<leader>lp", "<cmd>LivePreview start<cr>", desc = "Live Preview: Start" },
+      { "<leader>lc", "<cmd>LivePreview close<cr>", desc = "Live Preview: Stop" },
+      { "<leader>lf", "<cmd>LivePreview pick<cr>", desc = "Live Preview: Pick file" },
+      { "<leader>mp", "<cmd>LivePreview start<cr>", desc = "Markdown Preview: Start" },
+    },
+  },
+
   -- NvChad/NvChad already declares and configures "mason-org/mason.nvim"
   -- (nvchad.configs.mason, with theme-matching icons); no need to
   -- redeclare it here.
